@@ -235,10 +235,15 @@ main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:10px 24px
 .col li:last-child{border-bottom:none}
 .col li small{display:block;font-weight:400;color:var(--mute);font-size:8.3pt}
 .col .ft{padding:9px 18px 13px;font-size:8.3pt;color:var(--mute);background:rgba(26,58,92,.04)}
+.brands{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.brands .glass{padding:12px 16px}
+.brands h4{margin:0 0 8px;font-size:8pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tealD)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:8.6pt;font-weight:700;color:var(--navy);background:rgba(26,58,92,.06);border-radius:20px;padding:4px 10px}
 .mix{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .mix .glass{padding:11px 13px;font-size:8.6pt}
 .mix b{display:block;color:var(--navy);font-size:9.5pt;margin-bottom:2px}
-@media (max-width:720px){.plans.three,.mix,.kinds,.cols{grid-template-columns:1fr}.bag{flex-direction:column;align-items:flex-start}.month{flex-direction:column;align-items:flex-start}.month .lbl{width:auto}.grid{font-size:8pt}}
+@media (max-width:720px){.plans.three,.mix,.kinds,.cols,.brands{grid-template-columns:1fr}.bag{flex-direction:column;align-items:flex-start}.month{flex-direction:column;align-items:flex-start}.month .lbl{width:auto}.grid{font-size:8pt}}
 footer.site .foot{background:rgba(250,253,254,.93)}
 @media (max-width:720px){.hero{padding:40px 20px 90px}main{padding:6px 12px 20px}.sheet{padding:26px 20px}}
 @media (prefers-reduced-motion:reduce){.h-title span,.h-lead,.h-cta{animation:none;opacity:1;transform:none;filter:none}.pro,.btn.glow{animation:none}}
@@ -249,8 +254,8 @@ footer.site .foot{background:rgba(250,253,254,.93)}
   <div class="hero-in">
     <div class="h-para"><span>Propuesta preparada para</span><b id="para-nombre">Carnot Laboratorios</b><i id="para-cargo">Gerencia de Producto · Salud Femenina</i><em>8 de diciembre de 2026 · Vigencia 30 días · Confidencial</em></div>
     <h1 class="h-title"><span>Reglas claras</span> <span>para un año</span> <span>sin bomberazos.</span></h1>
-    <p class="h-lead">La iguala 2027 en tres pilares, cada uno con su alcance mes a mes: el hub, Conectamos Academy y gráficos y videos para las marcas de Salud Femenina.</p>
-    <div class="h-cta"><a class="btn glow" href="#planes">Ver la propuesta</a><a class="btn pdf dl" href="assets/Cotizacion-Carnot-Iguala-SF-2027.pdf?v=7" target="_blank" rel="noopener">Descargar PDF</a><span>$165,000 MXN + IVA al mes · tres pilares</span></div>
+    <p class="h-lead">La iguala 2027 en tres pilares, cada uno con su alcance mes a mes: el hub, Conectamos Academy y gráficos y videos para las marcas de Salud Femenina 1 y 2.</p>
+    <div class="h-cta"><a class="btn glow" href="#planes">Ver la propuesta</a><a class="btn pdf dl" href="assets/Cotizacion-Carnot-Iguala-SF-2027.pdf?v=10" target="_blank" rel="noopener">Descargar PDF</a><span>$175,000 MXN + IVA al mes · tres pilares</span></div>
   </div>
   <a class="h-scroll" href="#planes" aria-label="Bajar a la propuesta"><i></i></a>
   <div class="ice" aria-hidden="true">
@@ -273,7 +278,7 @@ footer.site .foot{background:rgba(250,253,254,.93)}
 <div class="stats">
   <div class="glass stat"><div class="n">3 pilares</div><div class="l">cada uno con su alcance mes a mes</div></div>
   <div class="glass stat"><div class="n">12 piezas</div><div class="l">al mes para Conectamos Academy</div></div>
-  <div class="glass stat"><div class="n">10 tokens</div><div class="l">al mes para gráficos y videos de la línea</div></div>
+  <div class="glass stat"><div class="n">15 tokens</div><div class="l">al mes por línea, para gráficos y videos de SF1 y SF2</div></div>
 </div>
 <div class="plans-h"><h1 style="font-size:13pt">Los tres pilares</h1><span>Van juntos en una sola iguala mensual</span></div>
 
@@ -294,19 +299,19 @@ footer.site .foot{background:rgba(250,253,254,.93)}
   </div>
   <div class="glass plan edge n" data-tilt>
     <span class="pill b-navy">Nuevo</span>
-    <div class="name">Comunicación Salud Femenina</div><div class="tag">Gráficos y videos para las marcas de la línea</div>
-    <div class="price">$50,000 <small>MXN + IVA</small></div>
-    <div class="bill">Al mes · pesos mexicanos</div>
-    <div class="tokcard" style="margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(26,58,92,.05);font-size:9pt;color:var(--navy)"><b>10 tokens al mes</b><br>Pieza gráfica = 1 token · Video de hasta 3 min = 2 tokens · Minuto extra = 1 token</div>
-    <ul><li>Gráficos y videos para las marcas de Salud Femenina, sin cotizar cada pieza</li><li>Piezas gráficas: fondos de pantalla, gráficos, infografías y banners</li><li>Videos para presentaciones, campañas, lanzamientos y comunicados</li><li>Los tokens se renuevan cada mes</li></ul>
+    <div class="name">Comunicación Salud Femenina</div><div class="tag">Gráficos y videos para SF1 y SF2</div>
+    <div class="price">$30,000 <small>MXN + IVA por línea</small></div>
+    <div class="bill">Al mes · SF1 y SF2 · $60,000 en total</div>
+    <div class="tokcard" style="margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(26,58,92,.05);font-size:9pt;color:var(--navy)"><b>15 tokens al mes por línea</b><br>Pieza gráfica = 1 token · Video de hasta 3 min = 2 tokens · Minuto extra = 1 token</div>
+    <ul><li>Gráficos y videos para las marcas de Salud Femenina 1 y 2, sin cotizar cada pieza</li><li>Piezas gráficas: fondos de pantalla, gráficos, infografías y banners</li><li>Videos para presentaciones, campañas, lanzamientos y comunicados</li><li>Los tokens se renuevan cada mes</li></ul>
   </div>
 </div>
-<div class="cta"><a id="dl" class="btn dl" href="assets/Cotizacion-Carnot-Iguala-SF-2027.pdf?v=7" target="_blank" rel="noopener">Ver y descargar PDF</a><span>Se abre en una pestaña nueva; desde ahí se puede guardar o imprimir</span></div>
+<div class="cta"><a id="dl" class="btn dl" href="assets/Cotizacion-Carnot-Iguala-SF-2027.pdf?v=10" target="_blank" rel="noopener">Ver y descargar PDF</a><span>Se abre en una pestaña nueva; desde ahí se puede guardar o imprimir</span></div>
 <p class="note">Precios en pesos mexicanos (MXN) más IVA, por mes.</p>
 </section><section class="sheet" data-reveal>
 
 <h2>Comunicación Salud Femenina: qué vale cada token</h2>
-<p>La iguala incluye 10 tokens al mes para pedir gráficos y videos de las marcas de Salud Femenina, sin cotizar pieza por pieza. Cada solicitud vale 1 o 2 tokens según su tipo.</p>
+<p>Cada línea, Salud Femenina 1 y Salud Femenina 2, tiene 15 tokens al mes para pedir gráficos y videos de sus marcas, sin cotizar pieza por pieza. Cada solicitud vale 1 o 2 tokens según su tipo.</p>
 <div class="cols">
 <div class="glass col c1"><div class="hd"><b>1<small>token</small></b><span>Piezas gráficas</span></div><ul>
 <li>Fondo de pantalla<small>para computadora, celular o videollamada</small></li>
@@ -323,7 +328,12 @@ footer.site .foot{background:rgba(250,253,254,.93)}
 <li>Adaptación de un video existente<small>cambio de datos, duración, formato o marca</small></li>
 </ul><div class="ft"><b style="color:var(--mag)">Cada minuto extra o fracción: +1 token</b><br>Incluye guion, voz y animación o imágenes con IA · Entrega en 5 días hábiles</div></div>
 </div>
-<p class="note">Los tokens se renuevan cada mes y no se acumulan. Ejemplo: un video de 4 minutos y medio vale 4 tokens. Un video que necesite rodaje, locación o actores se cotiza aparte.</p>
+<h3>Marcas incluidas</h3>
+<div class="brands">
+<div class="glass"><h4>Salud Femenina 1</h4><div class="chips"><span class="chip">Cyclofémina</span><span class="chip">Patector</span><span class="chip">Lisefex</span><span class="chip">C-Tech</span><span class="chip">Uromune</span><span class="chip">Urominot</span><span class="chip">Acicran Mix</span><span class="chip">Oranor</span><span class="chip">Colpunov</span></div></div>
+<div class="glass"><h4>Salud Femenina 2</h4><div class="chips"><span class="chip">Solidenat</span><span class="chip">Proesse / Proesse Pro</span><span class="chip">Despamen</span><span class="chip">Programa Booster</span><span class="chip">Vifenot</span><span class="chip">Dotavit</span></div></div>
+</div>
+<p class="note">Los tokens de cada línea se renuevan cada mes y no se acumulan ni pasan de una línea a otra. Ejemplo: un video de 4 minutos y medio vale 4 tokens. Un video que necesite rodaje, locación o actores se cotiza aparte.</p>
 
 </section><section class="sheet" data-reveal>
 
@@ -332,10 +342,11 @@ footer.site .foot{background:rgba(250,253,254,.93)}
 <tr><th>Pilar</th><th>Qué incluye</th><th class="r">Mensual</th></tr>
 <tr><td class="k">Hub SF2</td><td>Operación del hub: carga de ciclo, comunicados en 24 horas, videos del hub, soporte, reporte y junta mensual de resultados, hosting y mantenimiento.</td><td class="r"><b>$65,000</b></td></tr>
 <tr><td class="k">Conectamos Academy</td><td>Parrilla mensual de 12 piezas para pacientes, cuidadores y médicos, con refuerzos según los avisos de Signofarma.</td><td class="r"><b>$50,000</b></td></tr>
-<tr><td class="k">Comunicación Salud Femenina</td><td>10 tokens al mes para piezas gráficas y videos de las marcas de la línea.</td><td class="r"><b>$50,000</b></td></tr>
+<tr><td class="k">Comunicación SF1</td><td>15 tokens al mes para piezas gráficas y videos de las marcas de Salud Femenina 1.</td><td class="r"><b>$30,000</b></td></tr>
+<tr><td class="k">Comunicación SF2</td><td>15 tokens al mes para piezas gráficas y videos de las marcas de Salud Femenina 2.</td><td class="r"><b>$30,000</b></td></tr>
 </table></div>
-<div class="total"><div><div class="t1">Iguala Salud Femenina 2027</div><div class="t2">Monto mensual en pesos mexicanos (MXN), antes de IVA</div></div><div class="amt">$165,000 MXN</div></div>
-<div class="sums"><span>IVA 16% <b>$26,400 MXN</b></span><span>Total mensual con IVA <b>$191,400 MXN</b></span></div>
+<div class="total"><div><div class="t1">Iguala Salud Femenina 2027</div><div class="t2">Monto mensual en pesos mexicanos (MXN), antes de IVA</div></div><div class="amt">$175,000 MXN</div></div>
+<div class="sums"><span>IVA 16% <b>$28,000 MXN</b></span><span>Total mensual con IVA <b>$203,000 MXN</b></span></div>
 
 </section><section class="sheet" data-reveal>
 
