@@ -258,6 +258,49 @@ main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:10px 24px
 .lines2 div{border:1.5px solid rgba(224,23,157,.35);border-radius:10px;padding:7px 10px;background:rgba(224,23,157,.04)}
 .lines2 span{display:block;font-size:7.5pt;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mag)}
 .lines2 b{font-size:10pt;color:var(--navy)}
+
+.lead2{font-size:10.5pt;color:var(--ink);max-width:62ch;margin:6px 0 18px}
+.map{display:grid;grid-template-columns:30% 1fr 1fr;column-gap:10px;row-gap:12px;align-items:stretch}
+.map .colh{font-weight:800;font-size:10.5pt;color:var(--navy);padding:0 4px 8px;border-bottom:2px solid var(--navy)}
+.map .rowh{padding:6px 8px 6px 0;display:flex;flex-direction:column;justify-content:center}
+.map .rowh b{font-weight:800;font-size:12pt;color:var(--navy);line-height:1.2}
+.map .rowh i{font-style:normal;font-size:8.5pt;font-weight:700;margin-top:3px}
+.map .rowh i.c{color:var(--tealD)} .map .rowh i.n{color:var(--mag)}
+.band{border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;min-height:86px}
+.band .amt2{font-weight:800;font-size:19pt;line-height:1;letter-spacing:-.01em}
+.band .amt2 small{display:block;font-size:8.3pt;font-weight:700;letter-spacing:0;margin-top:5px}
+.band .d{font-size:8.6pt;line-height:1.4;margin-top:8px}
+.band.hub{background:linear-gradient(120deg,#123552,#1A3A5C 50%,#1F7C86);color:#fff}
+.band.hub .amt2 small,.band.hub .d{color:#CFEDEE}
+.band.con{background:#fff;border:2px solid var(--mag);color:var(--navy)}
+.band.con .amt2{color:var(--mag)}
+.band.con .d,.band.com .d{color:var(--mute)}
+.void{border-radius:14px;border:1.5px dashed rgba(26,58,92,.14);background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(26,58,92,.035) 8px 9px);display:flex;align-items:center;justify-content:center;font-size:8.5pt;color:#9AA6B2}
+.band.com{grid-column:2 / span 2;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,var(--mag),var(--teal)) border-box;border:2px solid transparent;padding:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;color:var(--navy)}
+.band.com .half{padding:14px 16px}
+.band.com .half.r{text-align:right}
+.band.com .half span{display:block;font-size:8.5pt;font-weight:800;color:var(--mag);margin-bottom:6px}
+.band.com .half.r span{color:var(--tealD)}
+.band.com .pool{align-self:center;text-align:center;padding:10px 14px;margin:0 -6px;border-radius:999px;background:linear-gradient(110deg,var(--mag),var(--teal));color:#fff;font-weight:800;font-size:9pt;line-height:1.25;white-space:nowrap}
+.band.com .pool b{display:block;font-size:15pt}
+.mapnote{font-size:8.5pt;color:var(--mute);margin:10px 0 0 calc(30% + 10px)}
+.mapnote b{color:var(--mag)}
+.inc3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:8px}
+.inc3 > div{border-top:4px solid var(--navy);padding-top:10px}
+.inc3 > div.m{border-top-color:var(--mag)} .inc3 > div.t{border-top:none;background:linear-gradient(90deg,var(--mag),var(--teal)) top/100% 4px no-repeat;padding-top:14px}
+.inc3 h3{margin:0 0 6px;color:var(--navy);font-size:11pt}
+.inc3 .sub{font-size:8.5pt;color:var(--mute);margin:-2px 0 6px}
+.inc3 ul.b li{font-size:9pt}
+@media (max-width:720px){.map{grid-template-columns:1fr}.map .colh,.void{display:none}.band.com{grid-column:auto;grid-template-columns:1fr}.band.com .half.r{text-align:left}.band.com .pool{margin:0 16px;justify-self:start}.mapnote{margin-left:0}.inc3{grid-template-columns:1fr}}
+.flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:10px;position:relative}
+.flow4 > div{padding:0 16px 0 0;position:relative}
+.flow4 > div::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:linear-gradient(90deg,var(--teal),var(--mag))}
+.flow4 > div:last-child::before{right:16px}
+.flow4 em{position:relative;display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--mag);color:var(--mag);font-style:normal;font-weight:800;font-size:11pt}
+.flow4 h4{margin:12px 0 4px;font-size:11pt;color:var(--navy);font-weight:800}
+.flow4 p{font-size:8.8pt;color:var(--ink);margin:0}
+.flownote{margin-top:14px;font-size:9pt;color:var(--navy);font-weight:700;background:rgba(78,203,202,.12);border-radius:10px;padding:10px 14px}
+@media (max-width:720px){.flow4{grid-template-columns:1fr;gap:16px}.flow4 > div::before{display:none}}
 .mix{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
 .mix .glass{padding:11px 13px;font-size:8.6pt}
 .mix b{display:block;color:var(--navy);font-size:9.5pt;margin-bottom:2px}
@@ -270,10 +313,10 @@ footer.site .foot{background:rgba(250,253,254,.93)}
 <body>
 <div class="hero-wrap"><header class="hero" id="hero">
   <div class="hero-in">
-    <div class="h-para"><span>Propuesta preparada para</span><b id="para-nombre">Carnot Laboratorios</b><i id="para-cargo">Gerencia de Producto · Salud Femenina</i><em>8 de diciembre de 2026 · Vigencia 30 días · Confidencial</em></div>
+    <div class="h-para"><span>Propuesta preparada para</span><b id="para-nombre">Denisse Peña</b><i id="para-cargo">Marketing Salud Femenina 2 · Carnot Laboratorios</i><em>8 de diciembre de 2026 · Vigencia 30 días · Confidencial</em></div>
     <h1 class="h-title"><span>Reglas claras</span> <span>para un año</span> <span>sin bomberazos.</span></h1>
     <p class="h-lead">La iguala 2027 en tres pilares, cada uno con su alcance mes a mes: el hub, Conectamos Academy y gráficos y videos para las marcas de Salud Femenina 1 y 2.</p>
-    <div class="h-cta"><a class="btn glow" href="#planes">Ver la propuesta</a><a class="btn pdf dl" href="assets/Cotizacion-Carnot-Iguala-SF-2027.pdf?v=16" target="_blank" rel="noopener">Descargar PDF</a><span>Tres pilares · montos mensuales en MXN + IVA</span></div>
+    <div class="h-cta"><a class="btn glow" href="#planes">Ver la propuesta</a><a class="btn pdf dl" href="assets/Cotizacion-Carnot-Iguala-SF-2027.pdf?v=19" target="_blank" rel="noopener">Descargar PDF</a><span>Tres pilares · montos mensuales en MXN + IVA</span></div>
   </div>
   <a class="h-scroll" href="#planes" aria-label="Bajar a la propuesta"><i></i></a>
   <div class="ice" aria-hidden="true">
@@ -290,46 +333,39 @@ footer.site .foot{background:rgba(250,253,254,.93)}
 <section class="sheet" data-reveal>
 <div class="top">
   <img src="assets/logo.svg" alt="">
-  <div class="meta"><span class="at">Atención</span><br><b id="para-nombre2">Carnot Laboratorios</b><br><span id="para-cargo2">Gerencia de Producto · Salud Femenina</span><br>8 de diciembre de 2026</div>
+  <div class="meta"><span class="at">Atención</span><br><b id="para-nombre2">Denisse Peña</b><br><span id="para-cargo2">Marketing Salud Femenina 2 · Carnot Laboratorios</span><br>8 de diciembre de 2026</div>
 </div>
+<h1 style="font-size:15pt;margin-bottom:4px">Así queda la iguala 2027</h1>
+<p class="lead2">Un proyecto que continúa y dos nuevos. Cada uno con su alcance mes a mes y su línea.</p>
 
-<div class="stats">
-  <div class="glass stat"><div class="n">3 pilares</div><div class="l">cada uno con su alcance mes a mes</div></div>
-  <div class="glass stat"><div class="n">12 piezas</div><div class="l">al mes para Conectamos Academy</div></div>
-  <div class="glass stat"><div class="n">30 tokens</div><div class="l">al mes, compartidos entre SF1 y SF2</div></div>
+<div class="map">
+  <div></div><div class="colh">Salud Femenina 2</div><div class="colh">Salud Femenina 1</div>
+  <div class="rowh"><b>Hub SF2</b><i class="c">Proyecto continuo</i></div>
+  <div class="band hub"><div class="amt2">$65,000<small>MXN + IVA al mes</small></div><div class="d">Operación del hub, ciclo a ciclo, igual que en 2026.</div></div>
+  <div class="void">No aplica</div>
+  <div class="rowh"><b>Conectamos Academy</b><i class="n">Nuevo en 2027</i></div>
+  <div class="band con"><div class="amt2">$50,000<small>MXN + IVA al mes</small></div><div class="d">12 piezas al mes para pacientes, cuidadores y médicos.</div></div>
+  <div class="void">No aplica</div>
+  <div class="rowh"><b>Comunicación Salud Femenina</b><i class="n">Nuevo en 2027 · por línea</i></div>
+  <div class="band com">
+    <div class="half"><span>Salud Femenina 2</span><div class="amt2">$30,000<small>MXN + IVA al mes</small></div></div>
+    <div class="pool"><b>30 tokens</b>al mes, compartidos</div>
+    <div class="half r"><span>Salud Femenina 1</span><div class="amt2">$30,000<small>MXN + IVA al mes</small></div></div>
+  </div>
 </div>
-<div class="plans-h"><h1 style="font-size:13pt">Proyecto continuo</h1><span>El hub sigue igual que en 2026</span></div>
+<p class="mapnote">Cada línea paga su parte y aporta 15 tokens. <b>La bolsa solo existe si las dos líneas se suman.</b></p>
 
-<div class="hubwrap">
-  <div class="plan hubc" data-tilt>
-    <span class="pill b-white">Proyecto continuo · Hub Salud Femenina</span>
-    <div class="name">Hub SF2</div><div class="tag">Comunicación del ciclo promocional</div>
-    <div class="price">$65,000 <small>MXN + IVA</small></div>
-    <div class="bill">Al mes · pesos mexicanos</div>
-    <ul><li>Carga de cada ciclo promocional: parrilla, metas, gráficas de participación, información importante, materiales y promociones</li><li>Comunicados, pop-ups y avisos a la fuerza de ventas en menos de 24 horas</li><li>Videos que viven dentro del hub y sus adecuaciones</li><li>Accesos, solicitudes de eventos, rankings y soporte a representantes y gerentes</li><li>Reporte mensual de uso y junta mensual de resultados</li><li>Hosting, base de datos y mantenimiento</li></ul>
-  </div>
-</div>
-<div class="plans-h" style="margin-top:20px"><h1 style="font-size:13pt">Nuevo en 2027</h1><span>Dos pilares que se suman a la iguala</span></div>
-<div class="plans">
-  <div class="glass plan edge m" data-tilt>
-    <span class="pill b-mag">Nuevo</span>
-    <div class="name">Conectamos Academy</div><div class="tag">Awareness y apego del programa</div>
-    <div class="price">$50,000 <small>MXN + IVA</small></div>
-    <div class="bill">Al mes · pesos mexicanos</div>
-    <ul><li>Parrilla mensual de 12 piezas para pacientes, cuidadores y médicos</li><li>Organizada por momento del tratamiento: inscripción, arranque, mantenimiento y rescate</li><li>Videos cortos, tutoriales, infografías y mensajes para WhatsApp</li><li>Piezas de refuerzo cuando Signofarma reporte baja de apego o poco uso de un beneficio</li><li>Contenido con base en el material aprobado por Carnot, con revisión y aprobación antes de salir</li></ul>
-  </div>
-  <div class="glass plan edge n" data-tilt>
-    <span class="pill b-navy">Nuevo</span>
-    <div class="name">Comunicación Salud Femenina</div><div class="tag">Gráficos y videos para SF1 y SF2</div>
-    <div class="price">$30,000 <small>MXN + IVA</small> <span class="pl">por línea</span></div>
-    <div class="lines2"><div><span>Salud Femenina 1</span><b>$30,000 al mes</b></div><div><span>Salud Femenina 2</span><b>$30,000 al mes</b></div></div>
-    <div class="req">Paquete conjunto: requiere que Salud Femenina 1 y Salud Femenina 2 se sumen.</div>
-    <div class="tokcard" style="margin:12px 0 4px;padding:10px 12px;border-radius:12px;background:rgba(26,58,92,.05);font-size:9pt;color:var(--navy)"><b>30 tokens al mes, compartidos</b><br>Pieza gráfica = 1 token · Video de hasta 3 min = 2 tokens · Minuto extra = 1 token</div>
-    <ul><li>Gráficos y videos para las marcas de Salud Femenina 1 y 2, sin cotizar cada pieza</li><li>Piezas gráficas: fondos de pantalla, gráficos, infografías y banners</li><li>Videos para presentaciones, campañas, lanzamientos y comunicados</li></ul>
-  </div>
-</div>
-<div class="cta"><a id="dl" class="btn dl" href="assets/Cotizacion-Carnot-Iguala-SF-2027.pdf?v=16" target="_blank" rel="noopener">Ver y descargar PDF</a><span>Se abre en una pestaña nueva; desde ahí se puede guardar o imprimir</span></div>
+<div class="cta"><a id="dl" class="btn dl" href="assets/Cotizacion-Carnot-Iguala-SF-2027.pdf?v=19" target="_blank" rel="noopener">Ver y descargar PDF</a><span>Se abre en una pestaña nueva; desde ahí se puede guardar o imprimir</span></div>
 <p class="note">Precios en pesos mexicanos (MXN) más IVA, por mes.</p>
+</section><section class="sheet" data-reveal>
+
+<h2>Qué incluye cada pilar</h2>
+<div class="inc3">
+<div><h3>Hub SF2</h3><p class="sub">Proyecto continuo</p><ul class="b"><li>Carga de cada ciclo promocional: parrilla, metas, gráficas de participación, información importante, materiales y promociones</li><li>Comunicados, pop-ups y avisos a la fuerza de ventas en menos de 24 horas</li><li>Videos que viven dentro del hub y sus adecuaciones</li><li>Accesos, solicitudes de eventos, rankings y soporte a representantes y gerentes</li><li>Reporte mensual de uso y junta mensual de resultados</li><li>Hosting, base de datos y mantenimiento</li></ul></div>
+<div class="m"><h3>Conectamos Academy</h3><p class="sub">Nuevo en 2027</p><ul class="b"><li>Parrilla mensual de 12 piezas para pacientes, cuidadores y médicos</li><li>Organizada por momento del tratamiento: inscripción, arranque, mantenimiento y rescate</li><li>Videos cortos, tutoriales, infografías y mensajes para WhatsApp</li><li>Piezas de refuerzo cuando Signofarma reporte baja de apego o poco uso de un beneficio</li><li>Contenido con base en el material aprobado por Carnot, con revisión y aprobación antes de salir</li></ul></div>
+<div class="t"><h3>Comunicación Salud Femenina</h3><p class="sub">Nuevo en 2027 · por línea</p><ul class="b"><li>Gráficos y videos para las marcas de Salud Femenina 1 y 2, sin cotizar cada pieza</li><li>Piezas gráficas: fondos de pantalla, gráficos, infografías y banners</li><li>Videos para presentaciones, campañas, lanzamientos y comunicados</li><li>Pieza gráfica: 1 token. Video de hasta 3 minutos: 2 tokens. Minuto extra: 1 token</li></ul></div>
+</div>
+
 </section><section class="sheet" data-reveal>
 
 <h2>Comunicación Salud Femenina: qué vale cada token</h2>
@@ -400,16 +436,14 @@ footer.site .foot{background:rgba(250,253,254,.93)}
 </section><section class="sheet" data-reveal>
 
 <h2>Reglas del juego</h2>
-<div class="two">
-<div class="glass box yes"><h4>Cómo se pide</h4><ul class="b">
-<li><b>Una sola entrada:</b> las solicitudes llegan por la Gerencia de Producto o por quien ella designe.</li>
-<li><b>Cada solicitud con su pilar:</b> se registra en Hub, Conectamos o Comunicación desde que entra.</li>
-<li><b>Tiempos:</b> comunicados del hub en menos de 24 horas; piezas gráficas en 2 días hábiles; videos en 5 días hábiles.</li></ul></div>
-<div class="glass box yes"><h4>Cómo se cuenta</h4><ul class="b">
-<li><b>Reporte mensual:</b> lo entregado contra lo incluido en cada pilar, listo para cualquier revisión o auditoría.</li>
-<li><b>Sin acumulación:</b> los tokens y las piezas de Conectamos se renuevan cada mes.</li>
-<li><b>Lo que no entra en ningún pilar</b> se cotiza aparte, antes de empezar.</li></ul></div>
+<p>Cada solicitud sigue el mismo camino, de la petición al reporte del mes.</p>
+<div class="flow4">
+<div><em>1</em><h4>Se pide</h4><p>Por la Gerencia de Producto de cada línea o por quien ella designe. Es la única entrada.</p></div>
+<div><em>2</em><h4>Se asigna</h4><p>Se registra en su pilar: Hub, Conectamos o Comunicación, y se descuentan sus tokens si aplica.</p></div>
+<div><em>3</em><h4>Se entrega</h4><p>Comunicados del hub en menos de 24 horas, piezas gráficas en 2 días hábiles y videos en 5.</p></div>
+<div><em>4</em><h4>Se reporta</h4><p>Cada mes, lo entregado contra lo incluido en cada pilar, listo para cualquier revisión o auditoría.</p></div>
 </div>
+<p class="flownote">Los tokens y las piezas de Conectamos se renuevan cada mes y no se acumulan. Lo que no entra en ningún pilar se cotiza aparte, antes de empezar.</p>
 
 
 <h2>Condiciones</h2>
@@ -449,7 +483,7 @@ const doc=document.querySelector("meta[name=cotizacion]").content;
 if(c){const get=f=>fetch(`${FIREBASE.databaseURL}/trineo/directorio/${doc}/${c}/${f}.json`).then(r=>r.ok?r.json():null).catch(()=>null);
  const [n,k]=await Promise.all([get("name"),get("cargo")]);
  if(typeof n==="string"&&n.trim()){["para-nombre","para-nombre2"].forEach(i=>document.getElementById(i).textContent=n.trim());
-  const cargo=(typeof k==="string"&&k.trim())?k.trim()+" · Carnot Laboratorios":"Gerencia de Producto · Salud Femenina";
+  const cargo=(typeof k==="string"&&k.trim())?k.trim()+" · Carnot Laboratorios":"Marketing Salud Femenina 2 · Carnot Laboratorios";
   ["para-cargo","para-cargo2"].forEach(i=>document.getElementById(i).textContent=cargo);
   document.title="Iguala 2027 · Propuesta para "+n.trim();}}
 </script>
