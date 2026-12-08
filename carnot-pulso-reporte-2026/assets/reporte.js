@@ -182,6 +182,10 @@
         (ph.length ? '<span class="tl-ph n' + ph.length + '">' + ph.map(function (i) { return '<button class="ph" data-i="' + i + '" type="button"><img alt="' + esc(P[i].momento || "PULSO") + '"></button>'; }).join("") + "</span>" : "") + "</span></li>";
     }).join("") : '<li><span></span><span></span><span class="t mute">La cronología se llena sola durante el evento.</span></li>';
     lazyPhotos($("tl"));
+    /* En pantalla la cronología arranca recogida; completa, en celular, son muchas pantallas de scroll. */
+    var tlb = document.getElementById("tl-more"); if (tlb) tlb.remove();
+    if (T.length > 14) { if (!window.__tlOpen) $("tl").classList.add("clip"); $("tl").insertAdjacentHTML("afterend", '<div class="btns" id="tl-more" style="margin-top:10px"><button class="btn sm ghost" type="button">' + (window.__tlOpen ? "Recoger la cronología" : "Ver la cronología completa (" + T.length + " registros)") + '</button></div>');
+      document.getElementById("tl-more").firstChild.onclick = function () { var c = $("tl").classList.toggle("clip"); window.__tlOpen = !c; this.textContent = c ? "Ver la cronología completa (" + T.length + " registros)" : "Recoger la cronología"; if (c) $("s-tl").scrollIntoView({ block: "start" }); }; }
 
     // 3 · Programa
     $("prog-sub").textContent = "Coordinador: Dr. Alfonso Copto · " + (f.puntos || 6) + " puntos curriculares " + (f.clave || "");
@@ -189,7 +193,7 @@
     $("prog").innerHTML = (d.program || []).map(function (t, j) {
       var ph = talkPh[j] || [], first = ph[0], scene = SCENE[t[1]];
       var im = first != null ? '<button class="im ph" data-i="' + first + '" type="button"><img alt="' + esc(t[2]) + '"></button>'
-        : '<button class="im ref" type="button" data-img="' + (scene || "e03") + '" data-cap="' + esc(t[1]) + ' · escena de la Sala 360" style="background-image:url(assets/' + (scene || "e03") + '.jpg)"></button>';
+        : '<button class="im ref' + (CORT[t[1]] ? " cort" : "") + '" type="button" data-img="' + (CORT[t[1]] || scene || "e03") + '" data-cap="' + esc(t[1]) + (CORT[t[1]] ? ' · cortinilla de ' + esc(t[2]) : ' · escena de la Sala 360') + '" style="background-image:url(assets/' + (CORT[t[1]] || scene || "e03") + '.jpg)"></button>';
       return '<div class="glass talk">' + im + '<div class="tx"><div class="hr">' + esc(t[0]) + " · " + esc(t[1]) + '</div><div class="sp">' + esc(t[2]) + '</div><div class="tp">' + esc(t[3]) + "</div>" +
         (ph.length > 1 ? '<div class="more">' + ph.slice(1, 5).map(function (i) { return '<button class="ph" data-i="' + i + '" type="button"><img alt=""></button>'; }).join("") + "</div>" : "") + "</div></div>";
     }).join("");
@@ -290,6 +294,8 @@
     });
     return out;
   }
+  /* Cuando una ponencia no tiene foto, se muestra el cuadro final de la cortinilla de su ponente. */
+  var CORT = { "El Observatorio": "cort1", "El Laboratorio": "cort2", "El Arrecife": "cort3", "El Jardín japonés": "cort4", "La Mesa de Perspectivas": "cort7", "La Orilla": "cort8" };
   var SCENE = { "El Observatorio": "e03", "El Laboratorio": "e04", "El Arrecife": "e05", "El Jardín japonés": "e07", "La Mesa de Perspectivas": "e08", "La Orilla": "e09", "Reto PULSO": "e10" };
   /* Fotos de cada ponencia: las que se subieron con su nombre; si no, las genéricas tomadas durante su horario. */
   function photosForTalks(prog, list) {

@@ -303,3 +303,9 @@ footer.site{position:relative;z-index:2;max-width:940px;margin:0 auto;padding:0 
 @media (max-width:760px){.mails{grid-template-columns:1fr}.mail{grid-template-columns:96px 1fr}}
 @media print{.mail{break-inside:avoid}.btns{display:none}}
 .talk .im.ref{background-position:8% 50%}
+
+/* Las secciones largas no esperan la animación de entrada: en celular miden más que el umbral y se quedaban invisibles. */
+.sheet.long[data-reveal]{opacity:1;transform:none}
+.talk .im.ref.cort::after{content:"Cortinilla del ponente"}
+.tl.clip li:nth-child(n+13){display:none}
+@media print{.tl.clip li:nth-child(n+13){display:grid}#tl-more{display:none}}
