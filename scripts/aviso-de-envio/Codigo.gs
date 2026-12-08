@@ -1,11 +1,13 @@
 /**
- * Trineo · Aviso de envío
- * Revisa los correos enviados de quien lo instala y, cuando encuentra una liga de Trineo,
- * anota en el panel que esa cotización ya fue enviada (fecha, hora y quién la envió).
+ * Trineo · Aviso de envío y de apertura
+ * 1. Revisa los correos enviados de quien lo instala y, cuando encuentra una liga de Trineo,
+ *    anota en el panel que esa cotización ya fue enviada (fecha, hora y quién la envió).
+ * 2. Cada 15 minutos revisa quién abrió o descargó un entregable y manda un correo de aviso
+ *    a quien lo instaló la primera vez que se abre cada liga (y en cada descarga del PDF).
  *
  * Instalación (una vez por persona):
  *   1. Ejecutar la función  instalar  y aceptar los permisos.
- *   2. Listo: revisa los enviados cada 15 minutos.
+ *   2. Listo: revisa los enviados y las aperturas cada 15 minutos.
  * Para dejar de usarlo: ejecutar  desinstalar.
  */
 
@@ -17,13 +19,16 @@ var IGNORAR_CARPETAS = ['panel', 'shared', 'scripts'];
 function instalar() {
   desinstalar();
   ScriptApp.newTrigger('revisarEnviados').timeBased().everyMinutes(15).create();
+  ScriptApp.newTrigger('revisarAperturas').timeBased().everyMinutes(15).create();
   revisarEnviados();
+  revisarAperturas(true);
   Logger.log('Aviso de envío instalado para ' + Session.getActiveUser().getEmail());
 }
 
 function desinstalar() {
   ScriptApp.getProjectTriggers().forEach(function (t) {
-    if (t.getHandlerFunction() === 'revisarEnviados') ScriptApp.deleteTrigger(t);
+    var f = t.getHandlerFunction();
+    if (f === 'revisarEnviados' || f === 'revisarAperturas') ScriptApp.deleteTrigger(t);
   });
 }
 
@@ -78,4 +83,54 @@ function anotarEnvio(carpeta, mensaje, yo) {
     payload: JSON.stringify(cambios), muteHttpExceptions: true
   });
   Logger.log(carpeta + ' → ' + out.getResponseCode() + ' ' + JSON.stringify(cambios));
+}
+
+
+// ---------- Aviso de apertura ----------
+var RAIZ = 'https://polaradminhub-default-rtdb.firebaseio.com/trineo/';
+var PANEL = 'https://polar-multimedia.github.io/trineo/panel/';
+
+function leer(ruta) {
+  var r = UrlFetchApp.fetch(RAIZ + ruta + '.json', {
+    headers: { Authorization: 'Bearer ' + ScriptApp.getOAuthToken() }, muteHttpExceptions: true
+  });
+  if (r.getResponseCode() !== 200) { Logger.log('No se pudo leer ' + ruta + ': ' + r.getResponseCode()); return null; }
+  return JSON.parse(r.getContentText() || 'null');
+}
+
+// primeraVez = true solo marca lo que ya existe, sin mandar correos (al instalar).
+function revisarAperturas(primeraVez) {
+  var yo = Session.getActiveUser().getEmail();
+  var props = PropertiesService.getUserProperties();
+  var vistos = JSON.parse(props.getProperty('aperturas') || '{}');
+  var tracking = leer('tracking');
+  if (!tracking) return;
+  var directorio = leer('directorio') || {};
+  var avisos = [];
+
+  Object.keys(tracking).forEach(function (doc) {
+    ['visits', 'downloads'].forEach(function (tipo) {
+      var porCodigo = (tracking[doc] && tracking[doc][tipo]) || {};
+      Object.keys(porCodigo).forEach(function (codigo) {
+        if (IGNORAR_CODIGOS.indexOf(codigo) !== -1 || codigo === 'sin-codigo') return;
+        var llave = doc + '/' + tipo + '/' + codigo;
+        var ids = Object.keys(porCodigo[codigo] || {});
+        var nuevos = ids.filter(function (id) { return !(vistos[llave] || {})[id]; });
+        if (!nuevos.length) return;
+        var yaAbrio = Object.keys(vistos[llave] || {}).length > 0;
+        vistos[llave] = vistos[llave] || {};
+        nuevos.forEach(function (id) { vistos[llave][id] = 1; });
+        if (primeraVez) return;
+        if (tipo === 'visits' && yaAbrio) return; // de aperturas, solo la primera
+        var quien = (directorio[doc] && directorio[doc][codigo] && directorio[doc][codigo].name) || ('liga ' + codigo);
+        var item = porCodigo[codigo][nuevos[nuevos.length - 1]] || {};
+        var cuando = Utilities.formatDate(new Date(item.start || item.ts || Date.now()), 'America/Mexico_City', "d 'de' MMM, HH:mm");
+        avisos.push((tipo === 'visits' ? 'Abrió ' : 'Descargó el PDF de ') + doc + ': ' + quien + ' (' + cuando + ')');
+      });
+    });
+  });
+  props.setProperty('aperturas', JSON.stringify(vistos));
+  if (avisos.length) {
+    MailApp.sendEmail(yo, 'Trineo · ' + avisos[0], avisos.join('\n') + '\n\nPanel: ' + PANEL);
+  }
 }
