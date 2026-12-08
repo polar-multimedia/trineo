@@ -9,8 +9,8 @@ export const COTIZACIONES = {
     monto: 165000,
     nota: "Iguala mensual · pesos mexicanos (MXN) más IVA",
     limite: "2027-01-07",
-    pdf: "assets/Cotizacion-Carnot-Iguala-SF-2027.pdf?v=2",
-    secciones: ["Pilares", "Inversión y tokens", "Conectamos Academy", "Reglas y condiciones"],
+    pdf: "assets/Cotizacion-Carnot-Iguala-SF-2027.pdf?v=3",
+    secciones: ["Pilares", "Tokens multimarca", "Inversión", "Conectamos Academy", "Reglas y condiciones"],
     desde: 1796774400000, // 8 dic 2026 12:00 (CDMX): lo anterior son pruebas
     codigos: ["equipo-sf"]
   },
