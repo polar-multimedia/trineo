@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="cotizacion" content="carnot-iguala-2027">
+<title>Iguala 2027 · Propuesta para Carnot Laboratorios</title>
+<link rel="icon" href="assets/logo.svg">
+<style>
+@font-face{font-family:Manrope;src:url(assets/manrope-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:Manrope;src:url(assets/manrope-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:Manrope;src:url(assets/manrope-latin-800-normal.woff2);font-weight:800}
+
+:root{--teal:#4ECBCA;--tealD:#1F9C9B;--mag:#E0179D;--navy:#1A3A5C;--ink:#22313F;--mute:#5F6B78;--line:rgba(26,58,92,.12)}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;font-family:Manrope;font-size:10pt;line-height:1.5;color:var(--ink)}
+
+.foot{display:flex;justify-content:space-between;align-items:flex-end;font-size:6.8pt;color:var(--tealD)}
+.foot .docname{color:var(--mute);padding-bottom:2px}
+.addr{display:flex;align-items:center;gap:10px}
+.lines{text-align:right;line-height:1.45}
+.lines b{font-weight:800;color:var(--tealD)}
+.lines a.web{color:var(--mag);text-decoration:none;font-weight:700}
+.ic{display:inline-block;width:8.5px;height:8.5px;color:var(--mag);vertical-align:-1px;margin-left:3px}
+.ic svg{width:100%;height:100%;display:block}
+.flogo{height:0.5in;padding-left:10px;border-left:1.5px solid var(--mag)}
+h1{font-weight:800;font-size:16pt;color:var(--navy);margin:0;letter-spacing:-.01em;line-height:1.2}
+h2{font-weight:800;font-size:13pt;color:var(--navy);margin:22px 0 10px;display:flex;align-items:center;gap:10px;break-after:avoid}
+h2::before{content:"";width:18px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--teal),var(--mag))}
+h3{font-weight:700;font-size:10.5pt;color:var(--tealD);margin:12px 0 4px;break-after:avoid}
+p{margin:0 0 7px}
+.mute{color:var(--mute)}
+.glass{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 0 rgba(78,203,202,.25),0 8px 24px rgba(26,58,92,.06);border-radius:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:26px}
+.top img{height:46px}
+.meta{text-align:right;font-size:8pt;color:var(--mute);line-height:1.6}
+.meta b{color:var(--navy);font-weight:700}
+.pill{display:inline-block;font-size:7pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:20px}
+.eyebrow{font-size:8pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tealD);margin-bottom:6px}
+.lead{font-size:10.5pt;color:var(--ink);max-width:88%;margin-top:8px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 24px}
+.stat{padding:14px 16px}
+.stat .n{font-weight:800;font-size:16pt;color:var(--tealD);line-height:1.15}
+.stat .l{font-size:8.5pt;color:var(--navy);margin-top:2px}
+.plans-h{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.plans-h span{font-size:9pt;color:var(--mute)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.plan{padding:20px 20px 18px;position:relative}
+.plan .name{font-weight:800;font-size:14pt;color:var(--navy);margin:8px 0 1px}
+.plan .tag{font-size:8.5pt;color:var(--mute)}
+.price{margin:16px 0 4px;font-weight:800;font-size:16pt;color:var(--navy);line-height:1}
+.price small{font-size:9pt;font-weight:700;color:var(--mute)}
+.bill{font-size:8pt;color:var(--mute);padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.plan ul{list-style:none;margin:0;padding:0}
+.plan li{font-size:9pt;padding:3.5px 0 3.5px 22px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:6px;width:13px;height:13px;border-radius:50%;background:var(--navy);opacity:.9}
+.plan li::after{content:"";position:absolute;left:4px;top:8.5px;width:4px;height:6px;border:solid #fff;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.plan li.more{font-weight:700;color:var(--navy);padding-left:0}
+.plan li.more::before,.plan li.more::after{display:none}
+.pro{background:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.88)) padding-box,linear-gradient(135deg,var(--teal),var(--mag)) border-box;border:2px solid transparent;box-shadow:0 10px 30px rgba(224,23,157,.12)}
+.pro .price{color:var(--mag)}
+.pro li::before{background:linear-gradient(135deg,var(--teal),var(--mag))}
+.b-navy{background:rgba(26,58,92,.08);color:var(--navy)}
+.b-grad{background:linear-gradient(90deg,var(--teal),var(--mag));color:#fff}
+.note{font-size:7.5pt;color:var(--mute);margin-top:10px;font-style:italic}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:9pt}
+.tbl{overflow:hidden;padding:0}
+.tbl th{font-weight:700;font-size:7.5pt;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+.tbl td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td.k{font-weight:700;color:var(--navy);width:30%}
+.r{text-align:right}
+.inc{color:var(--tealD);font-weight:700;white-space:nowrap}
+.total{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:14px 18px;border-radius:14px;background:linear-gradient(110deg,var(--navy) 0%,#1D5A73 55%,var(--tealD) 100%);color:#fff}
+.total .t1{font-weight:800;font-size:11pt}
+.total .t2{font-size:8pt;opacity:.85}
+.total .amt{font-weight:800;font-size:16pt}
+.sums{display:flex;justify-content:flex-end;gap:28px;font-size:9pt;color:var(--mute);margin:8px 6px 0}
+.sums b{color:var(--navy)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.box{padding:12px 16px}
+.box.yes h4{color:var(--tealD)} .box.no h4{color:var(--mute)}
+.box h4{margin:0 0 6px;font-size:8pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+ul.b{margin:4px 0 8px;padding-left:16px} ul.b li{margin:3px 0} ul.b li::marker{color:var(--teal)}
+ul.b b{color:var(--navy)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px}
+.step{padding:12px 13px}
+.step .w{font-size:7.5pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mag)}
+.step p{font-size:8.5pt;margin:4px 0 0}
+.cmp td,.cmp th{text-align:center}
+.cmp td:first-child,.cmp th:first-child{text-align:left}
+.cmp .pcol{background:rgba(224,23,157,.06)}
+.ck{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--tealD);position:relative;vertical-align:middle}
+.ck::after{content:"";position:absolute;left:4.5px;top:2.5px;width:3.5px;height:6px;border:solid #fff;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.pcol .ck{background:linear-gradient(135deg,var(--teal),var(--mag))}
+.dash{color:#B5BCC6}
+.brk{break-before:page}
+.avoid{break-inside:avoid}
+.flow{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.flow .glass{padding:12px 16px}
+.chat{font-style:italic;color:var(--navy)}
+@page{size:8.5in 11in;margin:0}
+
+
+
+
+
+.cmp td{padding:5px 14px}.cmp th{padding:8px 14px}
+body{min-height:100vh;overflow-x:hidden}
+main{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:40px 24px 30px}
+.sheet{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.9);border-radius:22px;padding:40px 44px;margin-bottom:26px;box-shadow:0 20px 60px rgba(26,58,92,.07);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sheet h2:first-child{margin-top:0}
+.cta{display:flex;align-items:center;gap:14px;margin-top:22px}
+.cta span{font-size:8.5pt;color:var(--mute)}
+.btn{display:inline-block;white-space:nowrap;font-weight:800;font-size:10pt;color:#fff;text-decoration:none;padding:12px 22px;border-radius:12px;background:linear-gradient(110deg,var(--navy),#1D5A73 55%,var(--tealD));box-shadow:0 8px 20px rgba(26,58,92,.18);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(26,58,92,.25)}
+.pro{overflow:hidden}
+.frost{position:absolute;inset:0;border-radius:12px;pointer-events:none;opacity:0;transition:opacity .9s ease;background:
+ radial-gradient(circle at 0 0,rgba(255,255,255,.95),rgba(255,255,255,0) 22%),
+ radial-gradient(circle at 100% 0,rgba(255,255,255,.9),rgba(255,255,255,0) 18%),
+ radial-gradient(circle at 100% 100%,rgba(255,255,255,.95),rgba(255,255,255,0) 24%),
+ radial-gradient(circle at 0 100%,rgba(255,255,255,.85),rgba(255,255,255,0) 18%),
+ url("assets/frost.svg") center/cover no-repeat}
+.pro:hover .frost{opacity:1}
+.pro > *:not(.frost){position:relative}
+footer.site{position:relative;z-index:2;max-width:860px;margin:0 auto;padding:0 24px 34px}
+footer.site .foot{background:rgba(255,255,255,.6);border-radius:16px;padding:14px 18px}
+.priv{font-size:7.5pt;color:var(--mute);text-align:center;margin-top:12px}
+@media (max-width:720px){
+ main{padding:18px 12px}
+ .sheet{padding:24px 20px;border-radius:18px}
+ .stats,.plans,.two,.flow{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .top{flex-direction:column;gap:12px}.meta{text-align:left}
+ .plans-h{flex-direction:column;gap:2px}
+ footer.site .foot{flex-direction:column;align-items:flex-end;gap:10px}
+ .tbl{overflow-x:auto}
+}
+
+main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:10px 24px 30px;scroll-margin-top:20px}
+.sheet{background:rgba(250,253,254,.93);border:1px solid rgba(255,255,255,.9);border-radius:24px;padding:40px 44px;margin-bottom:30px;box-shadow:0 30px 80px rgba(0,0,0,.35),0 0 0 1px rgba(78,203,202,.18),0 0 60px rgba(78,203,202,.10);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+.glass{background:rgba(255,255,255,.9)}
+.hero{position:relative;z-index:2;min-height:92vh;min-height:92svh;display:flex;align-items:center;max-width:980px;margin:0 auto;padding:60px 28px 90px}
+.h-eye{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7FE6E4}
+.h-title{font-weight:800;font-size:clamp(34px,6.4vw,68px);line-height:1.04;letter-spacing:-.025em;color:#fff;margin:14px 0 18px;text-shadow:0 4px 40px rgba(0,0,0,.45)}
+.h-title span{display:inline-block;opacity:0;transform:translateY(26px);filter:blur(10px);animation:rise 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.h-title span:nth-child(2){animation-delay:.18s;background:linear-gradient(90deg,#7FE6E4,#fff 45%,#FF7AD0);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h-title span:nth-child(3){animation-delay:.36s}
+.h-lead{font-size:clamp(15px,1.9vw,19px);line-height:1.55;font-weight:700;color:#E3F4F6;max-width:620px;margin:0;opacity:0;animation:rise 1s .55s ease forwards;text-shadow:0 2px 20px rgba(0,0,0,.5)}
+.h-cta{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:30px;opacity:0;animation:rise 1s .75s ease forwards}
+.h-cta span{font-size:13px;font-weight:700;color:#CFEDEE}
+.btn.glow{background:linear-gradient(110deg,#1F9C9B,#4ECBCA 50%,#E0179D);background-size:200% 100%;font-size:14px;padding:15px 26px;box-shadow:0 0 0 1px rgba(255,255,255,.25),0 10px 40px rgba(78,203,202,.45);animation:sweep 6s ease-in-out infinite alternate}
+.h-scroll{position:absolute;left:50%;bottom:26px;width:26px;height:42px;margin-left:-13px;border:2px solid rgba(255,255,255,.6);border-radius:14px}
+.h-scroll i{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.8s ease-in-out infinite}
+.h-para{display:inline-flex;flex-direction:column;gap:2px;padding:14px 20px;border-radius:16px;background:rgba(6,20,34,.55);border:1px solid rgba(127,230,228,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);margin-bottom:8px;opacity:0;animation:rise 1s ease forwards}
+.h-para span{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#7FE6E4}
+.h-para b{font-size:clamp(18px,2.6vw,24px);font-weight:800;color:#fff;line-height:1.25}
+.h-para i{font-style:normal;font-size:14px;font-weight:700;color:#E3F4F6}
+.h-para em{font-style:normal;font-size:12px;font-weight:700;color:#A9C4CA;margin-top:4px}
+.meta .at{font-size:7pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tealD)}
+.hero-wrap{position:relative;z-index:2;height:175vh;height:175svh}
+.hero-wrap .hero{position:sticky;top:0;height:100vh;height:100svh;min-height:0;max-width:none;padding:0;--a:0;--s:0}
+.hero-in{position:relative;max-width:980px;width:100%;margin:0 auto;padding:40px 28px 80px;transform:scale(calc(.985 + .015*var(--s)))}
+.ice{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ice-p{position:absolute;inset:-2% -4%;opacity:calc(1 - var(--s));backdrop-filter:blur(calc((1 - var(--a))*11px)) brightness(1.06);-webkit-backdrop-filter:blur(calc((1 - var(--a))*11px)) brightness(1.06);
+ background:radial-gradient(60% 45% at 0 0,rgba(255,255,255,.55),transparent 70%),radial-gradient(55% 40% at 100% 0,rgba(255,255,255,.42),transparent 70%),radial-gradient(60% 45% at 100% 100%,rgba(255,255,255,.5),transparent 70%),radial-gradient(55% 40% at 0 100%,rgba(255,255,255,.4),transparent 70%),linear-gradient(rgba(190,232,240,.10),rgba(190,232,240,.06));will-change:transform,opacity}
+.ice-p::before{content:"";position:absolute;inset:0;background:url(assets/ice.svg) center/cover;mix-blend-mode:soft-light;opacity:.55}
+.ice-p::after{content:"";position:absolute;inset:0;background:url(assets/frost.svg) center/520px;opacity:.35}
+.ice-l{clip-path:polygon(0 0,54% 0,50% 18%,56% 34%,47% 52%,53% 70%,45% 86%,49% 100%,0 100%);transform:translate3d(calc(var(--s)*-9%),0,0) rotate(calc(var(--s)*-1.2deg))}
+.ice-r{clip-path:polygon(54% 0,100% 0,100% 100%,49% 100%,45% 86%,53% 70%,47% 52%,56% 34%,50% 18%);transform:translate3d(calc(var(--s)*9%),0,0) rotate(calc(var(--s)*1.2deg))}
+.crack{position:absolute;inset:0;width:100%;height:100%;opacity:calc(1 - var(--s)*1.6)}
+.crack path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--a))}
+.c-line{stroke:#E9FFFE;stroke-width:1.6px}
+.c-b{stroke-width:1px;stroke-dashoffset:calc(1 - max(0,var(--a)*2 - 1))!important;opacity:.8}
+.c-glow{stroke:#4ECBCA;stroke-width:calc(10px + var(--s)*60px);filter:blur(10px);opacity:.75}
+.h-scroll{z-index:3;opacity:calc(1 - var(--s)*2)}
+@media (max-width:720px){.hero-wrap{height:160svh}.hero-in{padding:30px 20px 80px}}
+@media (prefers-reduced-motion:reduce){.hero-wrap{height:auto}.hero-wrap .hero{position:relative;height:auto;min-height:92svh}.ice{display:none}}
+.btn.pdf{background:rgba(6,20,34,.55);border:1.5px solid rgba(255,255,255,.75);box-shadow:none;font-size:14px;padding:13.5px 24px}
+@keyframes rise{to{opacity:1;transform:none;filter:none}}
+@keyframes sweep{to{background-position:100% 0}}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+.pro{background:linear-gradient(rgba(255,255,255,.94),rgba(255,255,255,.94)) padding-box,linear-gradient(135deg,#4ECBCA,#E0179D,#4ECBCA,#E0179D) border-box;background-size:auto,300% 300%;animation:edge 7s linear infinite;box-shadow:0 14px 44px rgba(224,23,157,.22)}
+@keyframes edge{to{background-position:0 0,100% 100%}}
+.total{box-shadow:0 14px 40px rgba(31,156,155,.35)}
+.priv{color:#BFD9DC}
+
+.plans.three{grid-template-columns:repeat(3,1fr);gap:14px}
+.plans.three .plan{padding:18px 18px 16px}
+.plans.three .name{font-size:12.5pt}
+.plan.edge{border-top:4px solid var(--teal)}
+.plan.edge.m{border-top-color:var(--mag)}
+.plan.edge.n{border-top-color:var(--navy)}
+.b-teal{background:rgba(78,203,202,.18);color:var(--tealD)}
+.b-mag{background:rgba(224,23,157,.12);color:var(--mag)}
+.grid{width:100%;border-collapse:separate;border-spacing:6px;font-size:8.6pt;margin:0 -6px}
+.grid th{font-size:7.5pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tealD);text-align:left;padding:2px 10px}
+.grid td{background:rgba(255,255,255,.92);border:1px solid rgba(26,58,92,.08);border-radius:10px;padding:9px 11px;vertical-align:top;line-height:1.4}
+.grid td.mo{background:linear-gradient(110deg,var(--navy),#1D5A73);color:#fff;font-weight:800;width:19%}
+.grid td.mo small{display:block;font-weight:700;font-size:7.5pt;opacity:.8;margin-top:2px}
+.cr{display:inline-block;min-width:26px;text-align:center;font-weight:800;color:#fff;border-radius:8px;padding:2px 8px;background:linear-gradient(135deg,var(--teal),var(--mag))}
+.mix{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.mix .glass{padding:11px 13px;font-size:8.6pt}
+.mix b{display:block;color:var(--navy);font-size:9.5pt;margin-bottom:2px}
+@media (max-width:720px){.plans.three,.mix{grid-template-columns:1fr}.grid{font-size:8pt}}
+footer.site .foot{background:rgba(250,253,254,.93)}
+@media (max-width:720px){.hero{padding:40px 20px 90px}main{padding:6px 12px 20px}.sheet{padding:26px 20px}}
+@media (prefers-reduced-motion:reduce){.h-title span,.h-lead,.h-cta{animation:none;opacity:1;transform:none;filter:none}.pro,.btn.glow{animation:none}}
+</style>
+<link rel="stylesheet" href="../shared/polar-fx.css"></head>
+<body>
+<div class="hero-wrap"><header class="hero" id="hero">
+  <div class="hero-in">
+    <div class="h-para"><span>Propuesta preparada para</span><b id="para-nombre">Carnot Laboratorios</b><i id="para-cargo">Gerencia de Producto · Salud Femenina</i><em>8 de diciembre de 2026 · Vigencia 30 días · Confidencial</em></div>
+    <h1 class="h-title"><span>Reglas claras</span> <span>para un año</span> <span>sin bomberazos.</span></h1>
+    <p class="h-lead">La iguala 2027 en tres pilares, cada uno con su alcance mes a mes: el hub, Conectamos Academy y un paquete de videos para todas las marcas.</p>
+    <div class="h-cta"><a class="btn glow" href="#planes">Ver la propuesta</a><a class="btn pdf dl" href="assets/Cotizacion-Carnot-Iguala-SF-2027.pdf?v=1" target="_blank" rel="noopener">Descargar PDF</a><span>$165,000 MXN + IVA al mes · tres pilares</span></div>
+  </div>
+  <a class="h-scroll" href="#planes" aria-label="Bajar a la propuesta"><i></i></a>
+  <div class="ice" aria-hidden="true">
+    <div class="ice-p ice-l"></div><div class="ice-p ice-r"></div>
+    <svg class="crack" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path class="c-glow" pathLength="1" d="M54 0 L50 18 L56 34 L47 52 L53 70 L45 86 L49 100"/>
+      <path class="c-line" pathLength="1" d="M54 0 L50 18 L56 34 L47 52 L53 70 L45 86 L49 100"/>
+      <path class="c-line c-b" pathLength="1" d="M56 34 L63 39 L66 47"/>
+      <path class="c-line c-b" pathLength="1" d="M47 52 L40 57 L38 66"/>
+    </svg>
+  </div>
+</header></div>
+<main id="planes">
+<section class="sheet" data-reveal>
+<div class="top">
+  <img src="assets/logo.svg" alt="">
+  <div class="meta"><span class="at">Atención</span><br><b id="para-nombre2">Carnot Laboratorios</b><br><span id="para-cargo2">Gerencia de Producto · Salud Femenina</span><br>8 de diciembre de 2026</div>
+</div>
+
+<div class="stats">
+  <div class="glass stat"><div class="n">3 pilares</div><div class="l">cada uno con su alcance mes a mes</div></div>
+  <div class="glass stat"><div class="n">12 piezas</div><div class="l">al mes para Conectamos Academy</div></div>
+  <div class="glass stat"><div class="n">10 créditos</div><div class="l">de video al mes, para cualquier marca</div></div>
+</div>
+<div class="plans-h"><h1 style="font-size:13pt">Los tres pilares</h1><span>Van juntos en una sola iguala mensual</span></div>
+
+<div class="plans three">
+  <div class="glass plan edge" data-tilt>
+    <span class="pill b-teal">Continúa</span>
+    <div class="name">Hub SF2</div><div class="tag">Comunicación del ciclo promocional</div>
+    <div class="price">$65,000 <small>MXN + IVA</small></div>
+    <div class="bill">Al mes · pesos mexicanos</div>
+    <ul><li>Carga de cada ciclo promocional: parrilla, metas, gráficas de participación, información importante, materiales y promociones</li><li>Comunicados, pop-ups y avisos a la fuerza de ventas en menos de 24 horas</li><li>Videos que viven dentro del hub y sus adecuaciones</li><li>Accesos, solicitudes de eventos, rankings y soporte a representantes y gerentes</li><li>Reporte mensual de uso y junta mensual de resultados</li><li>Hosting, base de datos y mantenimiento</li></ul>
+  </div>
+  <div class="glass plan edge m" data-tilt>
+    <span class="pill b-mag">Nuevo</span>
+    <div class="name">Conectamos Academy</div><div class="tag">Awareness y apego del programa</div>
+    <div class="price">$50,000 <small>MXN + IVA</small></div>
+    <div class="bill">Al mes · pesos mexicanos</div>
+    <ul><li>Parrilla mensual de 12 piezas para pacientes, cuidadores y médicos</li><li>Organizada por momento del tratamiento: inscripción, arranque, mantenimiento y rescate</li><li>Videos cortos, tutoriales, infografías y mensajes para WhatsApp</li><li>Piezas de refuerzo cuando Signofarma reporte baja de apego o poco uso de un beneficio</li><li>Contenido con base en el material aprobado por Carnot, con revisión y aprobación antes de salir</li></ul>
+  </div>
+  <div class="glass plan edge n" data-tilt>
+    <span class="pill b-navy">Nuevo</span>
+    <div class="name">Paquete de videos</div><div class="tag">Comunicación multimarca</div>
+    <div class="price">$50,000 <small>MXN + IVA</small></div>
+    <div class="bill">Al mes · pesos mexicanos</div>
+    <ul><li>10 créditos al mes para videos de cualquier línea o marca</li><li>Videos para presentaciones, campañas, lanzamientos y comunicados</li><li>Adaptación o video corto: 1 crédito</li><li>Video nuevo con guion: 2 créditos</li><li>Los créditos se renuevan cada mes</li></ul>
+  </div>
+</div>
+<div class="cta"><a id="dl" class="btn dl" href="assets/Cotizacion-Carnot-Iguala-SF-2027.pdf?v=1" target="_blank" rel="noopener">Ver y descargar PDF</a><span>Se abre en una pestaña nueva; desde ahí se puede guardar o imprimir</span></div>
+<p class="note">Precios en pesos mexicanos (MXN) más IVA, por mes.</p>
+</section><section class="sheet" data-reveal>
+
+<h2>Detalle de la inversión</h2>
+<div class="glass tbl"><table>
+<tr><th>Pilar</th><th>Qué incluye</th><th class="r">Mensual</th></tr>
+<tr><td class="k">Hub SF2</td><td>Operación del hub: carga de ciclo, comunicados en 24 horas, videos del hub, soporte, reporte y junta mensual de resultados, hosting y mantenimiento.</td><td class="r"><b>$65,000</b></td></tr>
+<tr><td class="k">Conectamos Academy</td><td>Parrilla mensual de 12 piezas para pacientes, cuidadores y médicos, con refuerzos según los avisos de Signofarma.</td><td class="r"><b>$50,000</b></td></tr>
+<tr><td class="k">Paquete de videos</td><td>10 créditos al mes para videos de cualquier línea o marca.</td><td class="r"><b>$50,000</b></td></tr>
+</table></div>
+<div class="total"><div><div class="t1">Iguala Salud Femenina 2027</div><div class="t2">Monto mensual en pesos mexicanos (MXN), antes de IVA</div></div><div class="amt">$165,000 MXN</div></div>
+<div class="sums"><span>IVA 16% <b>$26,400 MXN</b></span><span>Total mensual con IVA <b>$191,400 MXN</b></span></div>
+
+
+<h2>Cómo funcionan los créditos de video</h2>
+<p>Cada mes hay 10 créditos para pedir videos de cualquier línea o marca, sin tener que cotizar cada uno. Cada solicitud descuenta créditos según su tamaño, y en cualquier momento se puede ver cuántos quedan.</p>
+<div class="glass tbl"><table>
+<tr><th>Tipo de video</th><th>Ejemplos</th><th class="r">Créditos</th></tr>
+<tr><td class="k">Adaptación o video corto</td><td>Cambiar datos, versión o idioma de un video existente; recorte para redes o para WhatsApp; video breve de un paso o una indicación.</td><td class="r"><span class="cr">1</span></td></tr>
+<tr><td class="k">Video nuevo con guion</td><td>Video para un lanzamiento, una presentación o una campaña, con guion, voz y animación o imágenes con IA.</td><td class="r"><span class="cr">2</span></td></tr>
+</table></div>
+<div class="mix">
+<div class="glass"><b>10 adaptaciones</b>un mes de muchos ajustes rápidos</div>
+<div class="glass"><b>5 videos nuevos</b>un mes de lanzamientos</div>
+<div class="glass"><b>3 nuevos + 4 adaptaciones</b>un mes mixto</div>
+</div>
+<p class="note">Los créditos se renuevan cada mes y no se acumulan. Un video que necesite rodaje, locación o actores se cotiza aparte.</p>
+
+</section><section class="sheet" data-reveal>
+
+<h2>Conectamos Academy</h2>
+<p>Conectamos ya funciona: Signofarma opera el programa, acompaña a cada paciente y lleva la plataforma. Lo que falta es que el programa se conozca y se use. Conectamos Academy es una parrilla mensual de contenido que acompaña al paciente en cada momento del tratamiento y le da al representante algo más que un folleto para presentarlo al médico.</p>
+<h3>La parrilla: cuatro momentos, tres públicos</h3>
+<table class="grid">
+<tr><th></th><th>Paciente</th><th>Cuidador</th><th>Médico</th></tr>
+<tr><td class="mo">Inscripción<small>bienvenida</small></td><td>Qué es Conectamos y qué te da desde hoy</td><td>Cómo acompañar a tu familiar en el programa</td><td>Cómo inscribir a su paciente en dos minutos</td></tr><tr><td class="mo">Arranque<small>primer mes</small></td><td>Cómo y cuándo tomar tu tratamiento</td><td>Recordatorios y señales de que todo va bien</td><td>Qué recibe su paciente el primer mes</td></tr><tr><td class="mo">Mantenimiento<small>beneficios</small></td><td>Psicología, nutrición y estudios sin costo</td><td>Apoyo emocional también para la familia</td><td>Beneficios que refuerzan la adherencia</td></tr><tr><td class="mo">Rescate<small>riesgo de abandono</small></td><td>Retomar sin culpa: por qué vale la pena seguir</td><td>Cómo ayudar cuando hay ganas de dejarlo</td><td>Avisos para retomar el seguimiento</td></tr>
+</table>
+<p class="note">Los temas de la tabla son ejemplos. La parrilla de cada mes se define con Carnot según lo que reporte Signofarma.</p>
+<h3>Cómo se produce</h3>
+<div class="steps">
+<div class="glass step"><div class="w">Base</div><p>Material aprobado de Solidenat y del programa, guardado en una biblioteca de consulta.</p></div>
+<div class="glass step"><div class="w">Redacción</div><p>Textos en el tono de Conectamos, cercanos para el paciente y claros para el médico.</p></div>
+<div class="glass step"><div class="w">Arte</div><p>Videos, infografías y mensajes con una identidad propia del programa.</p></div>
+<div class="glass step"><div class="w">Aprobación</div><p>Carnot revisa y aprueba cada pieza antes de que salga.</p></div>
+</div>
+<p style="margin-top:10px">Es el mismo sistema con el que Polar produce cada mes la campaña de C-Tech. La plataforma de Conectamos no se modifica: es de Signofarma por contrato.</p>
+
+</section><section class="sheet" data-reveal>
+
+<h2>Reglas del juego</h2>
+<div class="two">
+<div class="glass box yes"><h4>Cómo se pide</h4><ul class="b">
+<li><b>Una sola entrada:</b> las solicitudes llegan por la Gerencia de Producto o por quien ella designe.</li>
+<li><b>Cada solicitud con su pilar:</b> se registra en Hub, Conectamos o Videos desde que entra.</li>
+<li><b>Tiempos:</b> comunicados del hub en menos de 24 horas; adaptaciones en 2 días hábiles; videos nuevos en 5 días hábiles.</li></ul></div>
+<div class="glass box yes"><h4>Cómo se cuenta</h4><ul class="b">
+<li><b>Reporte mensual:</b> lo entregado contra lo incluido en cada pilar, listo para cualquier revisión o auditoría.</li>
+<li><b>Sin acumulación:</b> los créditos de video y las piezas de Conectamos se renuevan cada mes.</li>
+<li><b>Lo que no entra en ningún pilar</b> se cotiza aparte, antes de empezar.</li></ul></div>
+</div>
+
+
+<h2>Condiciones</h2>
+<ul class="b">
+<li>Todos los precios están en pesos mexicanos (MXN) más IVA. Vigencia de la propuesta: 30 días.</li>
+<li>Servicio de enero a diciembre de 2027. Facturación mensual con orden de compra y crédito de 60 días naturales a partir de la recepción de la factura.</li>
+<li>El contenido clínico y de producto lo aprueba Carnot antes de publicarse.</li>
+<li>Conectamos Academy no maneja datos de pacientes: el contacto con ellos sigue a cargo de Signofarma.</li>
+</ul>
+<h3>No incluye</h3>
+<ul class="b">
+<li>Nuevas funcionalidades o versiones mayores del hub.</li>
+<li>Cambios a la plataforma de Conectamos.</li>
+<li>Producción con rodaje, locación, actores o fotografía.</li>
+<li>Eventos, stands y pauta en medios, que se cotizan por separado.</li>
+</ul>
+
+</section>
+</main>
+<footer class="site"><div class="foot">
+<span class="docname">Propuesta · Iguala Salud Femenina · Carnot 2027</span>
+<div class="addr">
+ <div class="lines">
+  <div><b>WTC, CDMX</b> Piso 28, Of. 16 <a class="ic" href="https://www.instagram.com/polarmultimedia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17.3" cy="6.7" r="1.4" fill="currentColor"/></svg></a></div>
+  <div>Montecito 38, Col. Nápoles, Alc. Benito Juárez <a class="ic" href="https://x.com/polarmultimedia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 3h4.6l4.1 5.8L17.6 3H20l-6.2 7.3L21 21h-4.6l-4.5-6.3L6.6 21H4.2l6.6-7.7z" fill="currentColor"/></svg></a></div>
+  <div>C.P. 03810, Ciudad de México, México. <a class="ic" href="https://www.linkedin.com/company/1950543" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="4" height="12" fill="currentColor"/><circle cx="5" cy="5" r="2.2" fill="currentColor"/><path d="M10 9h3.8v1.8c.6-1.1 2-2.1 4-2.1 3.3 0 4.2 2.1 4.2 5V21h-4v-6.4c0-1.5-.3-2.7-1.9-2.7s-2.1 1.2-2.1 2.7V21h-4z" fill="currentColor"/></svg></a></div>
+  <div><a class="web" href="https://polarmultimedia.com">polarmultimedia.com</a> <a class="ic" href="https://www.facebook.com/polarmultimedia" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.6-1.5h1.6V4.3c-.3 0-1.2-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.7v3h2.6V21z" fill="currentColor"/></svg></a></div>
+ </div>
+ <img class="flogo" src="assets/logo.svg" alt="">
+</div></div>
+<p class="priv">Esta página registra cuándo se abre y se descarga, solo para dar seguimiento a la propuesta. No guarda datos personales adicionales.</p></footer>
+<script type="module">
+import { FIREBASE } from "../shared/firebase.js";
+const c=(new URLSearchParams(location.search).get("c")||"").replace(/[^a-z0-9-]/gi,"").slice(0,24);
+const doc=document.querySelector("meta[name=cotizacion]").content;
+if(c){const get=f=>fetch(`${FIREBASE.databaseURL}/trineo/directorio/${doc}/${c}/${f}.json`).then(r=>r.ok?r.json():null).catch(()=>null);
+ const [n,k]=await Promise.all([get("name"),get("cargo")]);
+ if(typeof n==="string"&&n.trim()){["para-nombre","para-nombre2"].forEach(i=>document.getElementById(i).textContent=n.trim());
+  const cargo=(typeof k==="string"&&k.trim())?k.trim()+" · Carnot Laboratorios":"Gerencia de Producto · Salud Femenina";
+  ["para-cargo","para-cargo2"].forEach(i=>document.getElementById(i).textContent=cargo);
+  document.title="Iguala 2027 · Propuesta para "+n.trim();}}
+</script>
+<script>
+(function(){var h=document.getElementById("hero");if(!h||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ var a=0,t0=null;function auto(now){if(t0===null)t0=now+700;var p=Math.min(1,Math.max(0,(now-t0)/2600));a=1-Math.pow(1-p,3);h.style.setProperty("--a",a.toFixed(4));if(p<1)requestAnimationFrame(auto);}
+ requestAnimationFrame(auto);
+ var tick=false;function sc(){tick=false;var w=h.parentNode,d=w.offsetHeight-innerHeight,s=Math.min(1,Math.max(0,(scrollY-w.offsetTop)/(d*.92)));s=s*s*(3-2*s);h.style.setProperty("--s",s.toFixed(4));}
+ addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(sc);}},{passive:true});addEventListener("resize",sc);sc();
+})();
+</script>
+<script type="module" src="../shared/polar-fx.js"></script>
+<script type="module" src="../shared/track.js"></script>
+</body></html>

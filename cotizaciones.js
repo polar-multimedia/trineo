@@ -2,6 +2,18 @@
 // Aquí solo van códigos: los nombres y correos de cada destinatario se guardan
 // en Firebase (trineo/directorio/<carpeta>/<código>) y solo los ve el panel.
 export const COTIZACIONES = {
+  "carnot-iguala-2027": {
+    titulo: "Iguala 2027 · Carnot Salud Femenina",
+    cliente: "Carnot Laboratorios",
+    proyecto: "Iguala SF 2027: Hub SF2, Conectamos Academy y paquete de videos",
+    monto: 165000,
+    nota: "Iguala mensual · pesos mexicanos (MXN) más IVA",
+    limite: "2027-01-07",
+    pdf: "assets/Cotizacion-Carnot-Iguala-SF-2027.pdf?v=1",
+    secciones: ["Pilares", "Inversión y créditos", "Conectamos Academy", "Reglas y condiciones"],
+    desde: 1796774400000, // 8 dic 2026 12:00 (CDMX): lo anterior son pruebas
+    codigos: ["equipo-sf"]
+  },
   "carnot-corep-2027": {
     titulo: "Co-Rep · Carnot (Portafolio SNC)",
     cliente: "Carnot Laboratorios",
