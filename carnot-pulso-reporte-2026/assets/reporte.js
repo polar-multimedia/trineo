@@ -47,7 +47,7 @@
     d.arrivals = []; d.timeline = []; d.reto = { perQuestion: [], top: [] }; d.winners = []; d.photos = []; d.video = ""; d.montaje = []; d.seguimiento = null;
     d.byRep = (d.byRep || []).map(function (r) { return { rep: r.rep, confirmados: r.confirmados, asistieron: 0 }; });
     d.updated = "2026-11-26T08:05:00-06:00";
-    var ag = [["14:00", "Registro y bienvenida", "Check-in con QR en la entrada"]].concat((d.program || []).map(function (x) { return [x[0], x[1] + (/Reto/.test(x[1]) ? "" : " · " + x[2]), /Reto/.test(x[1]) ? x[2] : (x[3] || "")]; }), [["20:35", "Ganadores del Reto", "Se anuncian las becas"], ["20:40", "Constancias", "Salen por correo a cada médico"], ["22:40", "Reporte final", "Llega a esta misma liga"]]);
+    var ag = [["14:00", "Registro y bienvenida", "Check-in con QR en la entrada"]].concat((d.program || []).map(function (x, i) { var r = /Reto/.test(x[1]); return [x[0], x[1] + (r ? "" : " · " + x[2]), r ? x[2] : (x[3] || ""), r ? "" : (i === 2 ? "recibir" : i === 3 ? "cambios" : "lista")]; }), [["20:35", "Ganadores del Reto", "Se anuncian las becas"], ["20:40", "Constancias", "Salen por correo a cada médico"], ["22:40", "Reporte final", "Llega a esta misma liga"]]);
     d.vivo = { agenda: ag, ahora: null, viajes: [], hitos: [
       { t: "Bienvenida a la cadena", d: "Enviada a las 08:00", s: "ok" },
       { t: "Montaje verificado", d: "Cada zona aparece lista, con su foto, en cuanto la revisamos", s: "now" },
@@ -99,13 +99,14 @@
   function okKey() { return "pulso.ok." + WINAT; }
   function yaOk() { try { return localStorage.getItem(okKey()) === "1"; } catch (e) { return false; } }
   function act(a) { if (!demo && !NT) call({ action: "reportAct", k: key, act: a }).catch(function () {}); }
+  var PRES = { lista: ["Presentación lista", ""], cambios: ["Presentación recibida · con modificaciones", "warn"], recibir: ["Presentación por recibir", "gray"] };
   function vivoExtra(V) {
     // Agenda con «Ahora» y «Sigue»
     var A = V.agenda || [], h = hoyMin(), dia = h.dia === "2026-11-26", cur = -1;
     if (dia) A.forEach(function (x, i) { var m = toM(x[0]); if (m >= 0 && m <= h.m) cur = i; });
     $("vivo-agenda").innerHTML = A.map(function (x, i) {
       var past = dia && i < cur, now = i === cur, next = dia && i === cur + 1;
-      return '<div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);' + (past ? "opacity:.5;" : "") + (now ? "background:rgba(73,230,255,.10);margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:12px;" : "") + '"><b style="min-width:46px;color:var(--navy)">' + esc(x[0]) + '</b><div style="flex:1;min-width:0"><div style="font-weight:800;color:var(--navy)">' + esc(x[1]) + '</div><div class="mute" style="font-size:13px;font-weight:700">' + esc(x[2]) + "</div></div>" + (now ? '<span class="chip">Ahora</span>' : next ? '<span class="chip gray">Sigue</span>' : "") + "</div>";
+      return '<div style="display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line);' + (past ? "opacity:.5;" : "") + (now ? "background:rgba(73,230,255,.10);margin:0 -10px;padding-left:10px;padding-right:10px;border-radius:12px;" : "") + '"><b style="min-width:46px;color:var(--navy)">' + esc(x[0]) + '</b><div style="flex:1;min-width:0"><div style="font-weight:800;color:var(--navy)">' + esc(x[1]) + '</div><div class="mute" style="font-size:13px;font-weight:700">' + esc(x[2]) + "</div>" + (PRES[x[3]] ? '<div style="margin-top:7px"><span class="chip ' + PRES[x[3]][1] + '">' + PRES[x[3]][0] + "</span></div>" : "") + "</div>" + (now ? '<span class="chip">Ahora</span>' : next ? '<span class="chip gray">Sigue</span>' : "") + "</div>";
     }).join("");
     // Lo que va a pasar (solo equipo a cargo)
     var H = V.hitos || [];
