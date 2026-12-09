@@ -177,7 +177,7 @@
     var byItem = photosForTimeline(T, P);
     $("tl").innerHTML = T.length ? T.map(function (x, j) {
       var k = x.key || /Reto|constancias|ganador/i.test(x.label);
-      var ph = (byItem[j] || []).slice(0, 3);
+      var ph = []; /* sin fotos en la cronología: se asignaban por hora y no correspondían al momento */
       return '<li class="' + (k ? "key" : "") + (ph.length ? " has-ph" : "") + '"><time>' + esc(x.time) + '</time><span class="dot"></span><span class="t">' + esc(x.label) + (x.pc ? "<small>" + x.pc + " médicos conectados al Reto</small>" : "") +
         (ph.length ? '<span class="tl-ph n' + ph.length + '">' + ph.map(function (i) { return '<button class="ph" data-i="' + i + '" type="button"><img alt="' + esc(P[i].momento || "PULSO") + '"></button>'; }).join("") + "</span>" : "") + "</span></li>";
     }).join("") : '<li><span></span><span></span><span class="t mute">La cronología se llena sola durante el evento.</span></li>';
