@@ -7,6 +7,7 @@
   var key = (qs.get("c") || "").replace(/[^a-z0-9-]/gi, "").slice(0, 24);
   var demo = !key || key === "prueba" || qs.has("demo");
   var NT = qs.has("nt") ? 1 : 0;
+  var MAN = qs.has("manana");
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
   var fmt = function (n) { return Number(n || 0).toLocaleString("es-MX"); };
@@ -37,6 +38,25 @@
       photos: [["r-calle_noche.jpg", "Llegada y registro", "14:40"], ["r-escenario.jpg", "Ponencia · Dra. Mendoza (El Observatorio)", "16:10"], ["r-s360.jpg", "Ponencia · Dra. Abreu (El Arrecife)", "17:00"], ["r-booth.jpg", "Espacios y marca", "17:30"], ["r-dinamica.jpg", "Reto PULSO", "20:02"], ["r-cena.jpg", "Cena", "20:50"]].map(function (x, i) { return { id: "demo" + i, src: "assets/" + x[0], momento: x[1], caption: "Foto de ejemplo (render)", at: "2026-11-26T" + x[2] + ":00-06:00" }; }),
       video: "", updated: new Date().toISOString()
     };
+  }
+
+  // ─── ?manana: recreación de la liga la mañana del evento, antes de que pasara nada ───
+  function manana(d) {
+    var f = d.figures || {};
+    d.figures = { confirmados: f.confirmados, registrados: f.registrados, asistentes: 0, enSitio: 0, porReto: 0, constancias: 0, jugadores: 0, puntos: f.puntos, clave: f.clave };
+    d.arrivals = []; d.timeline = []; d.reto = { perQuestion: [], top: [] }; d.winners = []; d.photos = []; d.video = ""; d.montaje = []; d.seguimiento = null;
+    d.byRep = (d.byRep || []).map(function (r) { return { rep: r.rep, confirmados: r.confirmados, asistieron: 0 }; });
+    d.updated = "2026-11-26T08:05:00-06:00";
+    var ag = [["14:00", "Registro y bienvenida", "Check-in con QR en la entrada"]].concat((d.program || []).map(function (x) { return [x[0], x[1] + (/Reto/.test(x[1]) ? "" : " · " + x[2]), /Reto/.test(x[1]) ? x[2] : (x[3] || "")]; }), [["20:35", "Ganadores del Reto", "Se anuncian las becas"], ["20:40", "Constancias", "Salen por correo a cada médico"], ["22:40", "Reporte final", "Llega a esta misma liga"]]);
+    d.vivo = { agenda: ag, ahora: null, viajes: [], hitos: [
+      { t: "Bienvenida a la cadena", d: "Enviada a las 08:00", s: "ok" },
+      { t: "Montaje verificado", d: "Cada zona aparece lista, con su foto, en cuanto la revisamos", s: "now" },
+      { t: "Registro de médicos", d: "Abre a las 14:00", s: "next" },
+      { t: "Reto PULSO", d: "Empieza a las 19:55", s: "next" },
+      { t: "Correo a los ganadores", d: "Llega aquí con 5 minutos para su visto bueno", s: "next" },
+      { t: "Constancias a los médicos", d: "Salen a las 20:40", s: "next", ver: "constancia" },
+      { t: "Reporte final", d: "Llega a esta liga a las 22:40", s: "next" }] };
+    return d;
   }
 
   // ─── Render ───
@@ -348,7 +368,19 @@
   if (demo) { $("demo").hidden = false; $("load").remove(); render(demoData()); return; }
   call({ action: "reportData", k: key, nt: NT }).then(function (d) {
     if (!d || !d.success) return fail(d && d.message ? d.message : "La liga no es válida.");
+    if (MAN) d = manana(d);
     $("load").remove(); render(d);
-    if (d.vivo) setInterval(function () { if (document.hidden) return; call({ action: "reportData", k: key, nt: NT }).then(function (n) { if (n && n.success) { vivo(n); if (!n.vivo) location.reload(); } }).catch(function () {}); }, 60000);
+    if (MAN) {
+      ["s-cifras", "s-tl", "s-reto", "s-com", "s-fotos", "s-video"].forEach(function (id) { if ($(id)) $(id).hidden = true; });
+      var hp = document.querySelector(".h-para span"); if (hp) hp.textContent = "Vista en vivo para";
+      $("para-cargo").textContent = "PULSO by Lacteol · en vivo";
+      var ht = document.querySelector(".h-title"); if (ht) ht.innerHTML = "<span>Hoy es PULSO.</span> <span>Míralo latir</span> <span>en vivo.</span>";
+      var hs = document.querySelector(".h-lead"); if (hs) hs.textContent = "Asistencia, la sala, los foráneos, el montaje y los correos, en esta misma liga y sin recargar.";
+      var hc = document.querySelector(".h-cta a"); if (hc) { hc.textContent = "Ver en vivo"; hc.setAttribute("href", "#s-vivo"); }
+      if ($("print")) $("print").style.display = "none";
+      $("h-upd").textContent = "Así se veía el 26 de noviembre a las 8:05 h";
+      document.title = "PULSO by Lacteol · en vivo";
+    }
+    if (d.vivo && !MAN) setInterval(function () { if (document.hidden) return; call({ action: "reportData", k: key, nt: NT }).then(function (n) { if (n && n.success) { vivo(n); if (!n.vivo) location.reload(); } }).catch(function () {}); }, 60000);
   }).catch(function () { fail("No hubo conexión con el servidor. Revise su internet e intente de nuevo."); });
 })();
