@@ -235,9 +235,13 @@ main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:10px 24px
 .col li:last-child{border-bottom:none}
 .col li small{display:block;font-weight:400;color:var(--mute);font-size:8.3pt}
 .col .ft{padding:9px 18px 13px;font-size:8.3pt;color:var(--mute);background:rgba(26,58,92,.04)}
-.brands{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.brands{display:grid;grid-template-columns:1fr;gap:12px;margin-top:6px}
 .brands .glass{padding:12px 16px}
 .brands h4{margin:0 0 8px;font-size:8pt;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tealD)}
+.lgs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.lg{height:66px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid rgba(26,58,92,.08);border-radius:10px;padding:6px}
+.lg img{object-fit:contain;display:block;max-width:100%}
+.lgt{font-weight:800;font-size:9.5pt;color:var(--navy);text-align:center;line-height:1.15}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:8.6pt;font-weight:700;color:var(--navy);background:rgba(26,58,92,.06);border-radius:20px;padding:4px 10px}
 .hubc{position:relative;border-radius:16px;padding:20px 22px;color:#fff;background:linear-gradient(120deg,#123552 0%,#1A3A5C 45%,#1F7C86 100%);box-shadow:0 12px 34px rgba(26,58,92,.25)}
@@ -292,7 +296,7 @@ main{position:relative;z-index:2;max-width:880px;margin:0 auto;padding:10px 24px
 .inc3 h3{margin:0 0 6px;color:var(--navy);font-size:11pt}
 .inc3 .sub{font-size:8.5pt;color:var(--mute);margin:-2px 0 6px}
 .inc3 ul.b li{font-size:9pt}
-@media (max-width:720px){.map{grid-template-columns:1fr}.map .colh,.void{display:none}.band.wide{flex-direction:column;align-items:flex-start;gap:0}.band.wide .d{margin-top:8px}.band.com{grid-template-columns:1fr}.band.com .half.r{text-align:left}.band.com .pool{margin:0 16px;justify-self:start}.mapnote{margin-left:0}.inc3{grid-template-columns:1fr}}
+@media (max-width:720px){.lgs{grid-template-columns:repeat(2,minmax(0,1fr))}.map{grid-template-columns:1fr}.map .colh,.void{display:none}.band.wide{flex-direction:column;align-items:flex-start;gap:0}.band.wide .d{margin-top:8px}.band.com{grid-template-columns:1fr}.band.com .half.r{text-align:left}.band.com .pool{margin:0 16px;justify-self:start}.mapnote{margin-left:0}.inc3{grid-template-columns:1fr}}
 .flow4{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:10px;position:relative}
 .flow4 > div{padding:0 16px 0 0;position:relative}
 .flow4 > div::before{content:"";position:absolute;left:0;right:0;top:15px;height:2px;background:linear-gradient(90deg,var(--teal),var(--mag))}
@@ -317,7 +321,7 @@ footer.site .foot{background:rgba(250,253,254,.93)}
     <div class="h-para"><span>Propuesta preparada para</span><b id="para-nombre">Denisse Peña</b><i id="para-cargo">Marketing Salud Femenina 2 · Carnot Laboratorios</i><em>8 de diciembre de 2026 · Vigencia 30 días · Confidencial</em></div>
     <h1 class="h-title"><span>Reglas claras</span> <span>para un año</span> <span>sin bomberazos.</span></h1>
     <p class="h-lead">La iguala 2027 en tres pilares, cada uno con su alcance mes a mes: el hub, Conectamos Academy y gráficos y videos para las marcas de Salud Femenina 1 y 2.</p>
-    <div class="h-cta"><a class="btn glow" href="#planes">Ver la propuesta</a><a class="btn pdf dl" href="assets/Cotizacion-Carnot-Iguala-SF-2027.pdf?v=25" target="_blank" rel="noopener">Descargar PDF</a><span>Tres pilares · montos mensuales en MXN + IVA</span></div>
+    <div class="h-cta"><a class="btn glow" href="#planes">Ver la propuesta</a><a class="btn pdf dl" href="assets/Cotizacion-Carnot-Iguala-SF-2027.pdf?v=27" target="_blank" rel="noopener">Descargar PDF</a><span>Tres pilares · montos mensuales en MXN + IVA</span></div>
   </div>
   <a class="h-scroll" href="#planes" aria-label="Bajar a la propuesta"><i></i></a>
   <div class="ice" aria-hidden="true">
@@ -352,7 +356,7 @@ footer.site .foot{background:rgba(250,253,254,.93)}
 </div>
 <p class="mapnote">Cada línea paga su parte de la bolsa. <b>La bolsa solo existe si las dos líneas se suman.</b></p>
 
-<div class="cta"><a id="dl" class="btn dl" href="assets/Cotizacion-Carnot-Iguala-SF-2027.pdf?v=25" target="_blank" rel="noopener">Ver y descargar PDF</a><span>Se abre en una pestaña nueva; desde ahí se puede guardar o imprimir</span></div>
+<div class="cta"><a id="dl" class="btn dl" href="assets/Cotizacion-Carnot-Iguala-SF-2027.pdf?v=27" target="_blank" rel="noopener">Ver y descargar PDF</a><span>Se abre en una pestaña nueva; desde ahí se puede guardar o imprimir</span></div>
 <p class="note">Precios en pesos mexicanos (MXN) más IVA, por mes.</p>
 </section><section class="sheet" data-reveal>
 
@@ -387,8 +391,8 @@ footer.site .foot{background:rgba(250,253,254,.93)}
 </div>
 <h3>Marcas incluidas</h3>
 <div class="brands">
-<div class="glass"><h4>Salud Femenina 1</h4><div class="chips"><span class="chip">Cyclofémina</span><span class="chip">Patector</span><span class="chip">Lisefex</span><span class="chip">C-Tech</span><span class="chip">Uromune</span><span class="chip">Urominot</span><span class="chip">Acicran Mix</span><span class="chip">Oranor</span><span class="chip">Colpunov</span></div></div>
-<div class="glass"><h4>Salud Femenina 2</h4><div class="chips"><span class="chip">Solidenat</span><span class="chip">Proesse / Proesse Pro</span><span class="chip">Despamen</span><span class="chip">Programa Booster</span><span class="chip">Vifenot</span><span class="chip">Dotavit</span></div></div>
+<div class="glass"><h4>Salud Femenina 1</h4><div class="lgs"><div class="lg"><img src="assets/marcas/cyclofemina.png" alt="Cyclofémina" style="width:118px;height:31px"></div><div class="lg"><img src="assets/marcas/patector.png" alt="Patector" style="width:118px;height:22px"></div><div class="lg"><img src="assets/marcas/lisefex.png" alt="Lisefex" style="width:118px;height:31px"></div><div class="lg"><img src="assets/marcas/ctech.png" alt="C-Tech" style="width:90px;height:50px"></div><div class="lg"><img src="assets/marcas/uromune.png" alt="Uromune" style="width:118px;height:29px"></div><div class="lg"><img src="assets/marcas/urominot.png" alt="Urominot" style="width:118px;height:33px"></div><div class="lg"><img src="assets/marcas/acicran.png" alt="Acicran Mix" style="width:118px;height:16px"></div><div class="lg"><img src="assets/marcas/oranor.png" alt="Oranor" style="width:118px;height:29px"></div><div class="lg"><img src="assets/marcas/colpunov.png" alt="Colpunov" style="width:118px;height:28px"></div></div></div>
+<div class="glass"><h4>Salud Femenina 2</h4><div class="lgs"><div class="lg"><img src="assets/marcas/solidenat.png" alt="Solidenat" style="width:97px;height:49px"></div><div class="lg"><img src="assets/marcas/proesse.png" alt="Proesse Pro" style="width:118px;height:26px"></div><div class="lg"><img src="assets/marcas/despamen.png" alt="Despamen" style="width:118px;height:33px"></div><div class="lg"><img src="assets/marcas/vifenot.png" alt="Vifenot" style="width:118px;height:37px"></div><div class="lg"><img src="assets/marcas/dotavit.png" alt="Dotavit" style="width:106px;height:44px"></div><div class="lg"><img src="assets/marcas/ctech.png" alt="C-Tech" style="width:90px;height:50px"></div><div class="lg"><span class="lgt">Programa Booster</span></div></div></div>
 </div>
 <p class="note">La bolsa es una sola para las dos líneas: cualquiera puede usar los tokens disponibles. Se renueva cada mes y no se acumula. Ejemplo: un video de 4 minutos y medio vale 4 tokens. Un video que necesite rodaje, locación o actores se cotiza aparte.</p>
 
